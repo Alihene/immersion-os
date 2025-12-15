@@ -26,8 +26,6 @@ BOOTLOADER_LINK_LD = boot/link.ld
 
 IMG_OUT = $(BUILD_DIR)/out.img
 
-# todo: build_kernel
-
 .PHONY: build
 build: create_dirs build_bootloader make_iso
 
@@ -35,10 +33,10 @@ build_bootloader: $(BOOTLOADER_CXX_OUT)
 	$(NASM) -fbin $(BOOTSECT_SRC) -o $(BOOTSECT_OUT)
 	$(NASM) -felf32 $(BOOT_ENTRY_SRC) -o $(BOOT_ENTRY_OUT)
 
-	$(GXX_I686) -T $(BOOTLOADER_LINK_LD) -o $(BOOTLOADER_OUT) -ffreestanding -nostdlib -lgcc $(BOOTLOADER_CXX_OUT) $(BOOT_ENTRY_OUT)
+	$(GXX_I686) -T $(BOOTLOADER_LINK_LD) -o $(BOOTLOADER_OUT) -ffreestanding -fno-exceptions -nostdlib -lgcc $(BOOTLOADER_CXX_OUT) $(BOOT_ENTRY_OUT)
 
 $(BOOTLOADER_CXX_OUT): $(BUILD_DIR)/boot/%.o: boot/%.cxx
-	$(GXX_I686) -c $^ -o $@
+	$(GXX_I686) -c $^ -o $@ -fno-exceptions
 
 # todo
 build_kernel:

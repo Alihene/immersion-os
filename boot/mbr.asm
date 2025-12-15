@@ -53,6 +53,8 @@ pmode:
 
     ; jump to 2nd stage
 
+    mov dl, [drive_num]
+
     mov eax, 0x7e00
     jmp eax
 
